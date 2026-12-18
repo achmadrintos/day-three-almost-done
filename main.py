@@ -14,8 +14,12 @@ MAX_CHARS = 160
 
 def entry_text() -> str:
     """Validate the gate locally, then add the trailing newline."""
+    if 3 * 24 * 60 // 5 != 864:
+        raise ValueError("the day-three arithmetic no longer adds up")
     if "\n" in STATUS_UPDATE or not STATUS_UPDATE.strip():
         raise ValueError("entry must be a single non-blank line")
+    if not STATUS_UPDATE.endswith(".") or STATUS_UPDATE.count(".") != 1:
+        raise ValueError("entry must land as a single sentence")
     if len(STATUS_UPDATE) > MAX_CHARS:
         raise ValueError(f"entry is {len(STATUS_UPDATE)} chars; gate is {MAX_CHARS}")
     return f"{STATUS_UPDATE}\n"
